@@ -17,7 +17,7 @@ from lead_qualifier.intake import leads_from_csv, leads_from_text
 from lead_qualifier.qualify import MODEL
 from lead_qualifier.samples import PROFILE, sample_csv, sample_leads
 from lead_qualifier.schema import BusinessProfile, Lead, LeadRead, Service
-from lead_qualifier.score import TIER_ICON, TIERS, Rules, score_all
+from lead_qualifier.score import TIERS, Rules, score_all
 
 IN_BROWSER = sys.platform == "emscripten"  # the stlite demo on GitHub Pages
 ACCENT = "#e3b34c"
@@ -299,7 +299,7 @@ with queue_tab:
     lead, read, fx = s.lead, s.read, s.facts
     st.caption("Select a row to open that lead.")
 
-    st.subheader(f"{TIER_ICON[s.tier]} {lead.name or lead.email or lead.id} · {lead.company or 'no company'}")
+    st.subheader(f"{lead.name or lead.email or lead.id} · {lead.company or 'no company'}")
     engine = st.session_state.engine.get(lead.id)
     if engine == "keywords":
         st.warning("Read by the offline keyword reader, not AI. Treat the signals and reply as a rough draft.")
@@ -347,7 +347,7 @@ with queue_tab:
             st.markdown("**Pain points**  \n" + "  \n".join(f"• {p}" for p in read.pain_points))
         flags = read.red_flags + [f for f in fx.flags if "earlier lead" not in f]
         if flags:
-            st.markdown("**Red flags**  \n" + "  \n".join(f"⚠️ {f}" for f in flags))
+            st.markdown("**Red flags**  \n" + "  \n".join(f"- {f}" for f in flags))
         if read.questions_to_ask:
             st.markdown("**Ask on the first call**  \n" + "  \n".join(f"→ {q}" for q in read.questions_to_ask))
     with right:
