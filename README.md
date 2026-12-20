@@ -4,7 +4,7 @@
 
 Built with the LLM API (structured outputs), Pydantic, pandas, Streamlit and Plotly, packaged with Docker and tested in CI.
 
-**[▶ Live demo](https://fahadasad10.github.io/lead-qualifier/)** (runs in your browser, first load takes about a minute)
+**[Live demo](https://fahadasad10.github.io/lead-qualifier/)** (runs in your browser, first load takes about a minute)
 
 ![Lead Qualifier inbox queue](docs/queue.png)
 
